@@ -47,3 +47,12 @@
     .then(apply)
     .catch(function () { /* keep fallbacks */ });
 })();
+
+/* Home page and the paid landing pages load this file. The visit beacon is
+   one person per session, shared with every other marketing page. */
+(function () {
+  var s = document.createElement('script');
+  s.src = '/assets/js/landing-visit.js?v=20261201a';
+  s.defer = true;
+  if (document.head) document.head.appendChild(s);
+})();
