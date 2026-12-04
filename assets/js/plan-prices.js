@@ -5,27 +5,6 @@
 (function () {
   var API_BASE_URL = 'https://app.menuforge.ai';
 
-  document.addEventListener('click', function (event) {
-    var target = event.target;
-    if (target && target.nodeType === 3) target = target.parentElement;
-    var button = target && target.closest ? target.closest('a[data-trial-cta]') : null;
-    if (!button || typeof window.fbq !== 'function') return;
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    if (button.target === '_blank') return;
-    var href = button.href;
-    if (!href) return;
-    event.preventDefault();
-    try {
-      window.fbq('track', 'ViewContent', {
-        content_name: 'Start 7-day free trial',
-        content_category: 'trial'
-      });
-    } catch (e) {}
-    window.setTimeout(function () {
-      window.location.href = href;
-    }, 300);
-  }, true);
-
   function moneyText(value) {
     var n = Number(value);
     if (!isFinite(n)) return '';
