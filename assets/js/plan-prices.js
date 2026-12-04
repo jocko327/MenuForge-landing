@@ -5,6 +5,18 @@
 (function () {
   var API_BASE_URL = 'https://app.menuforge.ai';
 
+  document.addEventListener('click', function (event) {
+    var target = event.target;
+    var button = target && target.closest ? target.closest('[data-trial-cta]') : null;
+    if (!button || typeof window.fbq !== 'function') return;
+    try {
+      window.fbq('track', 'ViewContent', {
+        content_name: 'Start 7-day free trial',
+        content_category: 'trial'
+      });
+    } catch (e) {}
+  }, true);
+
   function moneyText(value) {
     var n = Number(value);
     if (!isFinite(n)) return '';
